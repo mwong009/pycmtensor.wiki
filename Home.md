@@ -31,4 +31,4 @@ PyCMTensor simplifies the process of segmenting datasets for training and valida
 
 PyCMTensor incorporates a collection of 1st order and 1.5th order optimization routines and learning rate schedulers, designed specifically for estimating choice models. This feature aids in fine-tuning the model for optimal performance.
 
-[News](mwong009/pycmtensor/wiki/News)
+[News](https://github.com/mwong009/pycmtensor/wiki/News)
