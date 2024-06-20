@@ -52,3 +52,28 @@ ds = Dataset(df=lpmc, choice="travel_mode")
 ```
 
 Note: Scaling is optional and might not always result in better performance. It's recommended to experiment with and without scaling to see what works best for your specific use case.
+
+## Split the dataset
+
+Next, we'll divide the dataset into training and validation subsets. The `frac=` parameter determines the proportion of data allocated to the training set, with the remainder going to the validation set.
+
+```python
+ds.split(frac=0.8)  # Allocates 80% of the data to the training set. The remaining 20% is used for validation
+```
+
+Alternatively, you can specify the number of samples for the training set using the count parameter:
+
+```python
+ds.split(count=3986)  # Sets 3986 samples for training
+```
+
+Upon execution, you should see an output indicating the number of samples in the training and validation sets.
+
+Output:
+
+```bash
+[INFO] n_train_samples:3986 n_valid_samples:997
+```
+
+**Note**
+> Splitting the dataset is optional. If `frac=` is not given as an argument, both training and validation dataset will use the same samples.
