@@ -7,7 +7,7 @@
 [![Downloads](https://static.pepy.tech/personalized-badge/pycmtensor?period=month&units=international_system&left_color=grey&right_color=orange&left_text=downloads/month)](https://pepy.tech/project/pycmtensor) 
 [![DOI](https://zenodo.org/badge/460802394.svg)](https://zenodo.org/badge/latestdoi/460802394)
 
-[News](https://github.com/mwong009/pycmtensor/wiki/News) | [Getting Started]
+[News](https://github.com/mwong009/pycmtensor/wiki/News) | [Installation](https://github.com/mwong009/pycmtensor/wiki/Installation) | [Getting Started]
 
 A Tensor-based choice modelling estimation package written in Python
 
