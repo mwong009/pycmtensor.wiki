@@ -37,8 +37,8 @@ Optional arguments are:
 
 - `shuffle`: `[True|False]`. Whether the dataset should be shuffled or not
 
-!!! note
-    The range of alternatives should begin with `0`, if not, an error might be raised during model training.
+**note**
+>The range of alternatives should begin with `0`, if not, an error might be raised during model training.
 
 #### (Optional) Scaled variables
 
@@ -70,8 +70,7 @@ ds.split(count=3986)  # Sets 3986 samples for training
 Upon execution, you should see an output indicating the number of samples in the training and validation sets.
 
 Output:
-
-```bash
+```console
 [INFO] n_train_samples:3986 n_valid_samples:997
 ```
 
@@ -105,9 +104,9 @@ The `Beta(name=, value=, lb=, ub=, status=)` object takes the following argument
 **Note**
 > If a `Beta` variable is not used in the model, a warning will be shown in stdout. E.g.
     
-    ```bash
-    [WARNING] b_purpose not in any utility functions
-    ```
+```console
+[WARNING] b_purpose not in any utility functions
+```
 
 ## Specifying utility equations
 
@@ -151,7 +150,7 @@ The `MNL` object takes the following argument:
 
 Example output:
 
-```bash 
+```console
 [INFO] choice: travel_mode
 [INFO] inputs in MNL: [driving_license, dur_walking, dur_cycling, dur_pt_rail, dur_pt_bus, dur_pt_int, dur_driving, cost_transit, cost_driving_fuel, cost_driving_ccharge]
 [INFO] Build time = 00:00:021
@@ -190,37 +189,31 @@ The other arguments `**kwargs` are optional, and they can be set when calling th
 
 The additional arguments, denoted as `**kwargs`, are optional and can be specified either when invoking the `train()` function or during the model definition. These optional parameters, known as *hyperparameters*, alter the training process.
 
-!!! note
-    An epoch in `max_epochs` refers to a complete traversal of the training dataset. An iteration is a single model update operation, typically performed on every mini-batch (when `batch_size` != 0).
+**note**
+>An epoch in `max_epochs` refers to a complete traversal of the training dataset. An iteration is a single model update operation, typically performed on every mini-batch (when `batch_size` != 0).
 
-!!! tip
-    The hyperparameters can also be set with the `pycmtensor.config` module before the training function is called.
+**Tip**
+>The hyperparameters can also be set with the `pycmtensor.config` module before the training function is called. For example, to set the training `batch_size` to `50` and `base_learning_rate` to `0.1`:
 
-    For example, to set the training `batch_size` to `50` and `base_learning_rate` to `0.1`:
-
-    ```python
-    pycmtensor.config.batch_size = 50
-    pycmtensor.config.base_learning_rate = 0.1
-
-    train (
-        model=...
-    )
-    ```
+```python
+pycmtensor.config.batch_size = 50
+pycmtensor.config.base_learning_rate = 0.1
+```
 
 Example output:
 
-    :::bash
-    [INFO] Start (n=3986, Step=0, LL=-5525.77, Error=80.34%)
-    [INFO] Train (Step=0, LL=-9008.61, Error=80.34%, gnorm=2.44949e+00, 0/2000)
-    [INFO] Train (Step=16, LL=-3798.26, Error=39.12%, gnorm=4.46640e-01, 16/2000)
-    [INFO] Train (Step=54, LL=-3487.97, Error=35.21%, gnorm=6.80979e-02, 54/2000)
-    ...
-    [INFO] Train (Step=189, LL=-3470.28, Error=34.70%, gnorm=8.74120e-05, 189/2000)
-    [INFO] Model converged (t=0.492)
-    [INFO] Best results obtained at Step 185: LL=-3470.28, Error=34.70%, gnorm=2.16078e-04
+```console
+[INFO] Start (n=3986, Step=0, LL=-5525.77, Error=80.34%)
+[INFO] Train (Step=0, LL=-9008.61, Error=80.34%, gnorm=2.44949e+00, 0/2000)
+[INFO] Train (Step=16, LL=-3798.26, Error=39.12%, gnorm=4.46640e-01, 16/2000)
+[INFO] Train (Step=54, LL=-3487.97, Error=35.21%, gnorm=6.80979e-02, 54/2000)
+...
+[INFO] Train (Step=189, LL=-3470.28, Error=34.70%, gnorm=8.74120e-05, 189/2000)
+[INFO] Model converged (t=0.492)
+[INFO] Best results obtained at Step 185: LL=-3470.28, Error=34.70%, gnorm=2.16078e-04
+```
 
-
-## Results analysis
+## Analyzing Results
 
 The results are stored in the `Results` class object of th `MNL` model. The following are function calls to display the statistical results of the model estimation:
 
@@ -230,7 +223,7 @@ print(mymodel.results.model_statistics())
 print(mymodel.results.benchmark())
 ```
 
-### Beta statistics 
+### Beta statistics
 
 `beta_statistics()` show the estimated values of the model coefficients, standard errors, t-test, and p-values, including the robust measures.
 
@@ -248,89 +241,103 @@ $$
 
 The rest of the results are self-explanatory.
 
-`mymodel.results.beta_statistics()`:
+Command:
+```python
+mymodel.results.beta_statistics()
+```
 
-    :::bash
-               value std err  t-test p-value rob. std err rob. t-test rob. p-value
-    asc_cycle -3.956   0.082 -48.336     0.0        0.082     -48.495          0.0
-    asc_drive -2.956   0.092 -32.048     0.0        0.094     -31.382          0.0
-    asc_pt    -1.379   0.047 -29.597     0.0        0.049     -28.017          0.0
-    asc_walk     0.0       -       -       -            -           -            -
-    b_cost    -0.141   0.013 -10.945     0.0        0.012     -11.474          0.0
-    b_licence  1.464   0.081  18.156     0.0        0.086       17.09          0.0
-    b_purpose  0.291   0.032    9.15     0.0        0.032       8.976          0.0
-    b_time    -4.971   0.182 -27.333     0.0        0.195     -25.517          0.0
+Output:
+```console
+           value std err  t-test p-value rob. std err rob. t-test rob. p-value
+asc_cycle -3.956   0.082 -48.336     0.0        0.082     -48.495          0.0
+asc_drive -2.956   0.092 -32.048     0.0        0.094     -31.382          0.0
+asc_pt    -1.379   0.047 -29.597     0.0        0.049     -28.017          0.0
+asc_walk     0.0       -       -       -            -           -            -
+b_cost    -0.141   0.013 -10.945     0.0        0.012     -11.474          0.0
+b_licence  1.464   0.081  18.156     0.0        0.086       17.09          0.0
+b_purpose  0.291   0.032    9.15     0.0        0.032       8.976          0.0
+b_time    -4.971   0.182 -27.333     0.0        0.195     -25.517          0.0
+```
 
 ### Model statistics
 
-This section presents the model's performance metrics, which include the log likelihood, training and validation accuracy, rho square, Akaike Information Criterion (AIC), and Bayesian Information Criterion (BIC).
+Calling method `.results.model_statistics()` generates the model's performance metrics, which include the log likelihood, training and validation accuracy, rho square, Akaike Information Criterion (AIC), and Bayesian Information Criterion (BIC).
 
-`mymodel.results.model_statistics()`:
-    
-    :::bash
-                                                     value
-    Number of training samples used                   3986
-    Number of validation samples used                  997
-    Number of estimated parameters in the model          8
-    Null. log likelihood                          -5525.77
-    Final log likelihood                          -3414.87
-    Validation Accuracy                             64.69%
-    Training Accuracy                               64.40%
-    Likelihood ratio test                          4221.80
-    Rho square                                       0.382
-    Rho square bar                                   0.381
-    Akaike Information Criterion                   6845.74
-    Bayesian Information Criterion                 6896.07
-    Final gradient norm                          9.700e-04
-    Maximum epochs reached                              No
-    Best result at epoch                               243
-    
+Command:
+```python
+mymodel.results.model_statistics()
+```
+
+Output:
+```console
+                                                 value
+Number of training samples used                   3986
+Number of validation samples used                  997
+Number of estimated parameters in the model          8
+Null. log likelihood                          -5525.77
+Final log likelihood                          -3414.87
+Validation Accuracy                             64.69%
+Training Accuracy                               64.40%
+Likelihood ratio test                          4221.80
+Rho square                                       0.382
+Rho square bar                                   0.381
+Akaike Information Criterion                   6845.74
+Bayesian Information Criterion                 6896.07
+Final gradient norm                          9.700e-04
+Maximum epochs reached                              No
+Best result at epoch                               243
+```
+
 ### Benchmark
 
-This section presents the model performance on the given hardware
+Command:
+```python
+mymodel.results.benchmark()
+```
 
-`mymodel.results.benchmark()`:
+Output:
+```console
+                                                       value
+Platform                                  Windows 10.0.22631
+Processor           Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
+RAM                                                 15.85 GB
+Python version                                        3.11.7
+PyCMTensor version                                    1.10.0
+Seed                                                     100
+Model build time                                    00:00:01
+Model train time                                    00:00:01
+epochs per sec                                207.84 epoch/s
+```
 
-    :::bash
-                                                           value
-    Platform                                  Windows 10.0.22631
-    Processor           Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
-    RAM                                                 15.85 GB
-    Python version                                        3.11.7
-    PyCMTensor version                                    1.10.0
-    Seed                                                     100
-    Model build time                                    00:00:01
-    Model train time                                    00:00:01
-    epochs per sec                                207.84 epoch/s
-
-
-## Correlation and robust correlation matrix
+### Correlation and robust correlation matrix
 
 PyCMTensor provides two built-in methods to compute the correlation and robust correlation matrix `results.model_correlation_matrix()` or `results.model_robust_correlation_matrix()` respectively.
 Both the correlation matrix and the robust correlation matrix can provide valuable insights into the relationships between the $\beta$ parameters of the model. 
 
+Command:
 ```python
 print(mymodel.results.model_correlation_matrix())
 print(mymodel.results.model_robust_correlation_matrix())
 ```
 
 Output:
+```console
+           asc_walk  asc_cycle  asc_pt  asc_drive  b_cost  b_time  b_purpose  b_licence
+asc_walk      1.000     -0.280   0.135     -0.553   0.049  -0.644      0.433      0.307
+asc_cycle    -0.280      1.000  -0.352     -0.505   0.128   0.035      0.254      0.132
+asc_pt        0.135     -0.352   1.000     -0.292  -0.186   0.245      0.457      0.265
+asc_drive    -0.553     -0.505  -0.292      1.000  -0.055   0.317     -0.773     -0.476
+b_cost        0.049      0.128  -0.186     -0.055   1.000  -0.018     -0.025     -0.056
+b_time       -0.644      0.035   0.245      0.317  -0.018   1.000     -0.091     -0.143
+b_purpose     0.433      0.254   0.457     -0.773  -0.025  -0.091      1.000      0.026
+b_licence     0.307      0.132   0.265     -0.476  -0.056  -0.143      0.026      1.000
+```
 
-    :::bash
-               asc_walk  asc_cycle  asc_pt  asc_drive  b_cost  b_time  b_purpose  b_licence
-    asc_walk      1.000     -0.280   0.135     -0.553   0.049  -0.644      0.433      0.307
-    asc_cycle    -0.280      1.000  -0.352     -0.505   0.128   0.035      0.254      0.132
-    asc_pt        0.135     -0.352   1.000     -0.292  -0.186   0.245      0.457      0.265
-    asc_drive    -0.553     -0.505  -0.292      1.000  -0.055   0.317     -0.773     -0.476
-    b_cost        0.049      0.128  -0.186     -0.055   1.000  -0.018     -0.025     -0.056
-    b_time       -0.644      0.035   0.245      0.317  -0.018   1.000     -0.091     -0.143
-    b_purpose     0.433      0.254   0.457     -0.773  -0.025  -0.091      1.000      0.026
-    b_licence     0.307      0.132   0.265     -0.476  -0.056  -0.143      0.026      1.000
-
-## Prediction and validation=
+## Prediction and validation
 
 PyCMTensor produces a probability vector for each entry in the (validation) dataset when predicting choices, followed by the predicted choice and the ground truth data. To display the estimated prediction probabilities, utilize the following function:
 
+Command:
 ```python
 prob = mymodel.predict(ds)
 print(pd.DataFrame(prob))
@@ -354,10 +361,11 @@ Output:
 [997 rows x 6 columns]
 ```
 
-## Elasticities
+### Elasticities
 
 Disaggregated elasticities are generated from the model by specifiying the dataset and the reference choice as `wrt_choice`. For instance, to compute the elasticities of the mode for driving (`wrt_choice=3`) over all the input variables:
 
+Command:
 ```python
 elas = mymodel.elasticities(ds=ds, wrt_choice=3)
 print(pd.DataFrame(elas).round(3))
@@ -396,6 +404,7 @@ Output:
 
 The aggregated elasticities can then be obtained by taking the mean over the rows
 
+Command:
 ```python
 import numpy as np 
 np.mean(pd.DataFrame(elas), axis=0)
@@ -403,6 +412,7 @@ np.mean(pd.DataFrame(elas), axis=0)
 
 Aggregated elasticities (w.r.t driving mode):
 
+Output:
 ```console
 cost_driving_ccharge   -0.158813
 cost_driving_fuel      -0.063062
@@ -415,83 +425,4 @@ dur_pt_int              0.079546
 dur_pt_rail             0.245628
 dur_walking             0.333738
 purpose                 0.441163
-```
-
-## Putting it all together
-
-```python linenums="1"
-import pandas as pd
-from pycmtensor.dataset import Dataset
-from pycmtensor.expressions import Beta, RandomDraws
-from pycmtensor.models import MNL
-
-# read data
-lpmc = pd.read_csv("../data/lpmc.dat", sep="\t")
-lpmc = lpmc[lpmc["travel_year"]==2015]
-
-# load data into dataset
-ds = Dataset(df=lpmc, choice="travel_mode")
-ds.split(frac=0.8) 
-
-# Beta parameters
-asc_walk = Beta("asc_walk", 0.0, None, None, 1)
-asc_cycle = Beta("asc_cycle", 0.0, None, None, 0)
-asc_pt = Beta("asc_pt", 0.0, None, None, 0)
-asc_drive = Beta("asc_drive", 0.0, None, None, 0)
-b_cost = Beta("b_cost", 0.0, None, None, 0)
-b_time = Beta("b_time", 0.0, None, None, 0)
-s_time = Beta("s_time", 0.5, None, None, 0)
-b_purpose = Beta("b_purpose", 0.0, None, None, 0)
-b_licence = Beta("b_licence", 0.0, None, None, 0)
-b_car_own = Beta("b_car_own", 0.0, None, None, 0)
-
-# utility equations
-U_walk = asc_walk + b_time * ds["dur_walking"]
-U_cycle = asc_cycle + b_time * ds["dur_cycling"] 
-U_pt = asc_pt + b_time * (ds["dur_pt_rail"] + ds["dur_pt_bus"] + ds["dur_pt_int"]) + b_cost * ds["cost_transit"]
-U_drive = asc_drive + b_time * ds["dur_driving"] + b_licence * ds["driving_license"] + b_cost * (ds["cost_driving_fuel"] + ds["cost_driving_ccharge"])  + b_purpose * ds["purpose"]
-
-# vectorize the utility function
-U = [U_walk, U_cycle, U_pt, U_drive]
-
-mymodel = MNL(ds, locals(), U)
-
-### Training the model ###
-
-from pycmtensor import train
-from pycmtensor.optimizers import Adam
-from pycmtensor.scheduler import ConstantLR
-
-# main training loop
-mymodel.reset_values()
-train(
-    model=mymodel, 
-    ds=ds, 
-    optimizer=Adam,  # optional
-    batch_size=0,  # optional 
-    base_learning_rate=1.,  # optional 
-    convergence_threshold=0.0001,  # optional 
-    max_steps=200,  # optional
-    lr_scheduler=ConstantLR,  # optional
-)
-
-# display results
-print(mymodel.results.beta_statistics())
-print(mymodel.results.model_statistics())
-print(mymodel.results.benchmark())
-
-# correlation matrix
-print(mymodel.results.model_correlation_matrix())
-print(mymodel.results.model_robust_correlation_matrix())
-
-# predictions
-prob = mymodel.predict(ds)
-print(pd.DataFrame(prob))
-
-# elasticities
-elas = mymodel.elasticities(ds=ds, wrt_choice=3)
-print(pd.DataFrame(elas).round(3))
-
-import numpy as np 
-print(np.mean(pd.DataFrame(elas), axis=0))
 ```
