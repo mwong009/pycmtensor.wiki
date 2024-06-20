@@ -7,6 +7,8 @@
 [![Downloads](https://static.pepy.tech/personalized-badge/pycmtensor?period=month&units=international_system&left_color=grey&right_color=orange&left_text=downloads/month)](https://pepy.tech/project/pycmtensor) 
 [![DOI](https://zenodo.org/badge/460802394.svg)](https://zenodo.org/badge/latestdoi/460802394)
 
+[News](https://github.com/mwong009/pycmtensor/wiki/News) | [Getting Started]
+
 A Tensor-based choice modelling estimation package written in Python
 
 PyCMTensor is a Python library that use tensor-based computations for discrete choice modelling and estimation. It specializes in the estimation of hybrid neural networks, Logit models, and Mixed Logit models. The models in PyCMTensor are built on computational graphs and are estimated using generalized backpropagation algorithms.
@@ -31,4 +33,3 @@ PyCMTensor simplifies the process of segmenting datasets for training and valida
 
 PyCMTensor incorporates a collection of 1st order and 1.5th order optimization routines and learning rate schedulers, designed specifically for estimating choice models. This feature aids in fine-tuning the model for optimal performance.
 
-[News](https://github.com/mwong009/pycmtensor/wiki/News)
