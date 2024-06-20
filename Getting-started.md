@@ -52,7 +52,6 @@ Create a new Conda environment using the provided `environment.yml` file, and ac
 ```powershell
 conda env create -f environment.yml
 conda activate pycmtensor
-
 conda install ipykernel poetry
 poetry install --with docs,test,lint
 ```
