@@ -1,7 +1,3 @@
-# Installation
-
-## Prerequisites
-
 Before you begin, ensure you have met the following requirements:
 - You have [miniconda](https://conda.io/miniconda.html) installed on your system
 
