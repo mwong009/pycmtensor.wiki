@@ -4,8 +4,6 @@
 
 Version 1.13.0 released.
 
-### Changelog
-
 - add `ones` init type to `Weight`
 - make watermark package optional
 - changed precision to 4
