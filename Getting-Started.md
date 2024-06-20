@@ -1,0 +1,1 @@
+Follow the steps below and learn how to use PyCMTensor to estimate a discrete choice model. In this tutorial, we will use the London Passenger Mode Choice (LPMC) dataset ([pdf](https://transp-or.epfl.ch/documents/technicalReports/CS_LPMC.pdf)). Download the dataset [here](http://transp-or.epfl.ch/data/lpmc.dat) and place it in the working directory.
